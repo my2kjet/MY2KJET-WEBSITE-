@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY2KJET — MY2K ANIME Edition | NBA 2K20 Android Modding Hub</title>
+  <meta name="description" content="MY2KJET official hub for NBA 2K20 Android MY2K ANIME Edition featuring Slam Dunk, Kuroko no Basket, Barangay 143, and Ahiru no Sora. Downloads, tutorials, Roster IDs, Jersey IDs & Cyberface IDs." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#E10600',
+              bright: '#FF1E1E',
+              black: '#0A0A0A',
+              card: '#141414',
+              border: '#262626',
+              muted: '#A3A3A3',
+            }
+          },
+          fontFamily: {
+            display: ['Teko', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(rgba(225, 6, 0, 0.14) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(20, 20, 20, 0.9) 0%, #0A0A0A 100%);
+      background-size: 20px 20px, 100% 100%;
+    }
+    .manga-slash {
+      clip-path: polygon(0 0, 100% 0, 96% 100%, 0% 100%);
+    }
+    .angled-card {
+      position: relative;
+      background: #141414;
+      border: 1px solid #2A2A2A;
+      transition: all 0.22s ease;
+    }
+    .angled-card:hover {
+      border-color: #FF1E1E;
+      box-shadow: 0 0 24px rgba(225, 6, 0, 0.28);
+      transform: translateY(-2px);
+    }
+    .btn-red {
+      background: linear-gradient(135deg, #E10600 0%, #FF1E1E 100%);
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+    .btn-red:hover {
+      box-shadow: 0 0 20px rgba(255, 30, 30, 0.55);
+      transform: translateY(-1px);
+    }
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #0A0A0A;
+      border: 1px solid #333333;
+      color: #FFFFFF;
+      padding: 0.2rem 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-chip:hover {
+      border-color: #FF1E1E;
+      background: rgba(225, 6, 0, 0.16);
+      color: #FFFFFF;
+    }
+    .halftone-bar {
+      background-image: radial-gradient(#E10600 1.4px, transparent 1.4px);
+      background-size: 8px 8px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E10600;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF1E1E;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden selection:bg-brand-red selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-brand-red text-white font-bold px-4 py-3 text-sm tracking-wide shadow-2xl border border-white/20">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="sticky top-0 z-40 bg-brand-black/95 backdrop-blur-md border-b-2 border-brand-red">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 bg-brand-red flex items-center justify-center rounded-sm transform -skew-x-6 shadow-[0_0_12px_rgba(225,6,0,0.6)]">
+          <svg class="w-5 h-5 text-white transform skew-x-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3a15 15 0 0 0 0 18M12 3a15 15 0 0 1 0 18" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-display text-3xl font-bold tracking-wider text-white">MY2K<span class="text-brand-bright">JET</span></span>
+          <span class="block text-[9px] font-bold tracking-[0.22em] text-neutral-400 uppercase -mt-1">Anime Mod Hub</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold uppercase tracking-wider">
+        <a href="#downloads" class="text-neutral-200 hover:text-brand-bright transition">Downloads</a>
+        <a href="#tutorials" class="text-neutral-200 hover:text-brand-bright transition">Tutorials</a>
+        <a href="#database" onclick="setTab('teams')" class="text-neutral-200 hover:text-brand-bright transition">Roster IDs</a>
+        <a href="#database" onclick="setTab('cfid')" class="text-neutral-200 hover:text-brand-bright transition">Cyberface IDs</a>
+        <a href="#follow" class="text-neutral-200 hover:text-brand-bright transition">Follow</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button id="nav-search-btn" type="button" onclick="focusGlobalSearch()" aria-label="Quick Search IDs"
+          class="flex items-center gap-2 bg-brand-card hover:bg-brand-red border border-neutral-700 hover:border-brand-bright text-white px-3 py-2 text-xs font-bold uppercase tracking-wider transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <span class="hidden sm:inline">Search IDs</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+          class="md:hidden p-2 bg-brand-card border border-neutral-700 text-white hover:border-brand-red">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-black border-t border-neutral-800 px-4 py-3 space-y-2 text-sm font-bold uppercase tracking-wider">
+      <a href="#downloads" class="block py-2 text-neutral-200 hover:text-brand-bright border-b border-neutral-900">Downloads</a>
+      <a href="#tutorials" class="block py-2 text-neutral-200 hover:text-brand-bright border-b border-neutral-900">Tutorials</a>
+      <a href="#database" onclick="setTab('teams')" class="block py-2 text-neutral-200 hover:text-brand-bright border-b border-neutral-900">Roster / Jersey IDs</a>
+      <a href="#database" onclick="setTab('cfid')" class="block py-2 text-neutral-200 hover:text-brand-bright border-b border-neutral-900">Cyberface IDs</a>
+      <a href="#follow" class="block py-2 text-neutral-200 hover:text-brand-bright">Follow & Support</a>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden border-b border-neutral-800">
+      <div class="absolute inset-0 pointer-events-none opacity-25 halftone-bar"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 bg-brand-red/15 border border-brand-red text-white px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em]">
+              <span class="w-2 h-2 bg-brand-bright animate-pulse"></span>
+              NBA 2K20 Android Modding Hub
+            </div>
+
+            <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl font-bold uppercase leading-[0.88] tracking-tight text-white">
+              MY2K<span class="text-brand-bright">JET</span>
+              <span class="block text-4xl sm:text-5xl lg:text-6xl text-neutral-200 mt-1">
+                MY2K <span class="bg-brand-red text-white px-2.5 inline-block transform -skew-x-6">ANIME</span> EDITION
+              </span>
+            </h1>
+
+            <p class="text-neutral-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+              The ultimate custom anime basketball experience for NBA 2K20 Android. Featuring legendary rosters, jerseys, courts, and cyberfaces from
+              <strong class="text-white">Slam Dunk</strong>,
+              <strong class="text-white">Kuroko's Basketball</strong>,
+              <strong class="text-white">Barangay 143</strong>, and
+              <strong class="text-white">Ahiru no Sora</strong>.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#downloads" class="btn-red px-6 py-3.5 font-extrabold text-sm uppercase tracking-wider inline-flex items-center gap-2 transform -skew-x-6">
+                <span class="transform skew-x-6 inline-flex items-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                  </svg>
+                  Download Pack
+                </span>
+              </a>
+              <button type="button" onclick="focusGlobalSearch()" class="bg-white hover:bg-neutral-200 text-brand-black px-6 py-3.5 font-extrabold text-sm uppercase tracking-wider inline-flex items-center gap-2 transform -skew-x-6 transition">
+                <span class="transform skew-x-6 inline-flex items-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7" />
+                    <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+                  </svg>
+                  Search IDs
+                </span>
+              </button>
+            </div>
+
+            <!-- Stats Strip -->
+            <div class="grid grid-cols-3 gap-3 pt-4 max-w-md">
+              <div class="bg-brand-card border-l-4 border-brand-red px-3 py-2.5">
+                <div id="stat-teams" class="font-display text-3xl font-bold leading-none text-white">32</div>
+                <div class="text-[11px] uppercase tracking-wider text-neutral-400 font-bold">Teams / Jerseys</div>
+              </div>
+              <div class="bg-brand-card border-l-4 border-white px-3 py-2.5">
+                <div id="stat-cfids" class="font-display text-3xl font-bold leading-none text-white">191</div>
+                <div class="text-[11px] uppercase tracking-wider text-neutral-400 font-bold">Cyberface IDs</div>
+              </div>
+              <div class="bg-brand-card border-l-4 border-brand-red px-3 py-2.5">
+                <div class="font-display text-3xl font-bold leading-none text-brand-bright">4</div>
+                <div class="text-[11px] uppercase tracking-wider text-neutral-400 font-bold">Anime Series</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Showcase Artwork Grid (Inline SVGs) -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+            <!-- Card 1: Roster Pack -->
+            <div class="angled-card p-3 sm:p-4 col-span-2">
+              <svg viewBox="0 0 420 150" class="w-full h-auto block" role="img" aria-label="MY2K ANIME Roster Banner">
+                <defs>
+                  <linearGradient id="bgGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1A0000" />
+                    <stop offset="55%" stop-color="#0A0A0A" />
+                    <stop offset="100%" stop-color="#2B0404" />
+                  </linearGradient>
+                </defs>
+                <rect width="420" height="150" fill="url(#bgGrad1)" />
+                <polygon points="310,0 420,0 420,150 250,150" fill="#E10600" opacity="0.92" />
+                <circle cx="350" cy="75" r="46" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85" />
+                <path d="M304 75h92M350 29a58 58 0 0 0 0 92M350 29a58 58 0 0 1 0 92" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.85" />
+                <text x="18" y="34" fill="#FF1E1E" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="3">MY2KJET EXCLUSIVE</text>
+                <text x="18" y="76" fill="#FFFFFF" font-family="Teko, sans-serif" font-size="48" font-weight="700" letter-spacing="1">MY2K ANIME</text>
+                <text x="18" y="102" fill="#E5E5E5" font-family="Inter, sans-serif" font-size="13" font-weight="700">ROSTER • FILES • APK</text>
+                <rect x="18" y="116" width="118" height="20" fill="#FFFFFF" />
+                <text x="28" y="130" fill="#0A0A0A" font-family="Inter, sans-serif" font-size="10" font-weight="900" letter-spacing="1">ALL-STAR EDITION</text>
+              </svg>
+            </div>
+
+            <!-- Card 2: Jerseys -->
+            <div class="angled-card p-3">
+              <svg viewBox="0 0 200 130" class="w-full h-auto block" role="img" aria-label="Custom Anime Jerseys">
+                <rect width="200" height="130" fill="#0F0F0F" />
+                <line x1="0" y1="126" x2="200" y2="126" stroke="#E10600" stroke-width="4" />
+                <!-- Stylized Jersey Silhouette -->
+                <path d="M72 18 L86 18 Q100 32 114 18 L128 18 L138 40 L126 44 L126 106 L74 106 L74 44 L62 40 Z" fill="#E10600" stroke="#FFFFFF" stroke-width="2" />
+                <text x="100" y="74" text-anchor="middle" fill="#FFFFFF" font-family="Teko, sans-serif" font-size="34" font-weight="700">10</text>
+                <text x="12" y="22" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="800" letter-spacing="1">JERSEYS</text>
+                <text x="12" y="118" fill="#A3A3A3" font-family="Inter, sans-serif" font-size="8" font-weight="700">UH / UA / ALT</text>
+              </svg>
+            </div>
+
+            <!-- Card 3: Courts & Cyberfaces -->
+            <div class="angled-card p-3">
+              <svg viewBox="0 0 200 130" class="w-full h-auto block" role="img" aria-label="Custom Courts and Stadiums">
+                <rect width="200" height="130" fill="#0F0F0F" />
+                <line x1="0" y1="126" x2="200" y2="126" stroke="#FFFFFF" stroke-width="4" />
+                <!-- Stylized Court Top-Down -->
+                <rect x="24" y="28" width="152" height="76" fill="#1A1A1A" stroke="#E10600" stroke-width="2.5" />
+                <line x1="100" y1="28" x2="100" y2="104" stroke="#FFFFFF" stroke-width="1.8" />
+                <circle cx="100" cy="66" r="16" fill="#E10600" opacity="0.85" stroke="#FFFFFF" stroke-width="1.8" />
+                <path d="M24 44 H54 V88 H24 M176 44 H146 V88 H176" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+                <text x="12" y="20" fill="#FF1E1E" font-family="Inter, sans-serif" font-size="9" font-weight="800" letter-spacing="1">COURTS & CFID</text>
+                <text x="12" y="118" fill="#A3A3A3" font-family="Inter, sans-serif" font-size="8" font-weight="700">FLOOR / STADIUM</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS & LATEST UPDATES SECTION -->
+    <section id="downloads" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 border-l-4 border-brand-red pl-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-brand-bright">Direct MediaFire Links</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-white leading-none mt-1">
+            Downloads & Latest Updates
+          </h2>
+        </div>
+        <p class="text-neutral-400 text-xs sm:text-sm max-w-sm">
+          Always extract files properly and follow the installation guide below to avoid crashes.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- MY2K JET Full Pack -->
+        <article class="angled-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-white text-brand-black text-[10px] font-black uppercase tracking-widest px-2.5 py-1">MAIN PACK</span>
+              <span class="text-neutral-400 text-xs font-mono">ZIP • MEDIAFIRE</span>
+            </div>
+
+            <!-- Inline Banner SVG -->
+            <svg viewBox="0 0 400 110" class="w-full h-auto mb-5 border border-neutral-800" role="img" aria-label="MY2K JET Full Pack Banner">
+              <rect width="400" height="110" fill="#0A0A0A" />
+              <polygon points="0,0 240,0 190,110 0,110" fill="#1E1E1E" />
+              <rect x="0" y="104" width="400" height="6" fill="#E10600" />
+              <text x="20" y="48" fill="#FFFFFF" font-family="Teko, sans-serif" font-size="40" font-weight="700">MY2K <tspan fill="#FF1E1E">JET</tspan> FULL PACK</text>
+              <text x="20" y="72" fill="#E5E5E5" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">ROSTER • MOD FILES • APK</text>
+              <text x="20" y="92" fill="#A3A3A3" font-family="Inter, sans-serif" font-size="10" font-weight="600">SLAM DUNK • KUROKO • BRGY 143 • AHIRU NO SORA</text>
+              <circle cx="338" cy="54" r="30" fill="#E10600" />
+              <path d="M338 38v24m0 0l-9-9m9 9l9-9M325 69h26" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <h3 class="font-display text-3xl font-bold uppercase text-white tracking-wide">
+              MY2K JET Full Pack (Roster, Files &amp; APK)
+            </h3>
+            <p class="text-neutral-300 text-sm mt-2 leading-relaxed">
+              Complete anime roster bundle including custom team logos, home/away/alternate jerseys, anime courts, cyberfaces, and the APK.
+            </p>
+          </div>
+
+          <a href="https://www.mediafire.com/file/97lxhdzo6yuu5gf/MY2K_JET.zip/file?action=check" target="_blank" rel="noopener noreferrer"
+            class="btn-red mt-6 w-full py-3.5 px-5 font-extrabold text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Download MY2K_JET.zip
+          </a>
+        </article>
+
+        <!-- NBA2K Station 2.0 (NEW) -->
+        <article class="angled-card p-6 border-brand-red/70 flex flex-col justify-between relative">
+          <div class="absolute -top-3 right-5 bg-brand-bright text-white text-[11px] font-black uppercase tracking-widest px-3 py-1 shadow-[0_0_16px_rgba(255,30,30,0.8)]">
+            ★ NEW UPDATE
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="bg-brand-red text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1">LATEST RELEASE</span>
+              <span class="text-neutral-400 text-xs font-mono">ZIP • MEDIAFIRE</span>
+            </div>
+
+            <!-- Inline Banner SVG -->
+            <svg viewBox="0 0 400 110" class="w-full h-auto mb-5 border border-brand-red/40" role="img" aria-label="NBA2K Station 2.0 Banner">
+              <rect width="400" height="110" fill="#120202" />
+              <polygon points="220,0 400,0 400,110 170,110" fill="#E10600" opacity="0.22" />
+              <rect x="0" y="104" width="400" height="6" fill="#FFFFFF" />
+              <text x="20" y="48" fill="#FFFFFF" font-family="Teko, sans-serif" font-size="40" font-weight="700">NBA2K <tspan fill="#FF1E1E">STATION</tspan> 2.0</text>
+              <text x="20" y="72" fill="#E5E5E5" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">LATEST UPDATE &amp; ADD-ON PACK</text>
+              <text x="20" y="92" fill="#FF1E1E" font-family="Inter, sans-serif" font-size="10" font-weight="800">ENHANCED VISUALS • NEW CONTENT</text>
+              <rect x="308" y="24" width="60" height="60" fill="#FFFFFF" transform="skewX(-8)" />
+              <text x="330" y="65" text-anchor="middle" fill="#E10600" font-family="Teko, sans-serif" font-size="38" font-weight="700">2.0</text>
+            </svg>
+
+            <h3 class="font-display text-3xl font-bold uppercase text-white tracking-wide">
+              NBA2K STATION 2.0
+            </h3>
+            <p class="text-neutral-300 text-sm mt-2 leading-relaxed">
+              Try the latest MY2KJET update featuring the new NBA2K Station 2.0 package. Download and check out the newest upgrades now.
+            </p>
+          </div>
+
+          <a href="https://www.mediafire.com/file/94k85205nvp2dji/NBA2K_STATION_2.0.zip/file?fbclid=IwdGRjcAWXkCpjbGNrBZeQJGV4dG4DYWVtAjExAHBkb2YBc3J0YwZhcHBfaWQMMzUwNjg1NTMxNzI4AAEfl5Ub9NKv1SqH_cpj2UXJZG3b4flCu62RTYCqWnixuOTBx4MlaBcYo5K3DiI_aem_rx6R8q0-s8PTmGhYyU0kEw" target="_blank" rel="noopener noreferrer"
+            class="bg-white hover:bg-neutral-200 text-brand-black mt-6 w-full py-3.5 px-5 font-extrabold text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 transition">
+            <svg class="w-5 h-5 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Download NBA2K_STATION_2.0.zip
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- TUTORIALS SECTION -->
+    <section id="tutorials" class="bg-brand-card/60 border-y border-neutral-800 py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 border-l-4 border-white pl-4">
+          <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-brand-bright">Step-by-Step Help</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-white leading-none mt-1">
+            Installation Tutorials
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Facebook Guide -->
+          <a href="https://www.facebook.com/share/p/1D5pikxkx8/" target="_blank" rel="noopener noreferrer"
+            class="angled-card p-6 flex items-start gap-5 group">
+            <div class="w-14 h-14 shrink-0 bg-brand-red flex items-center justify-center text-white">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="text-[11px] font-extrabold uppercase tracking-widest text-brand-bright mb-1">Facebook Post Guide</div>
+              <h3 class="font-display text-3xl font-bold uppercase text-white group-hover:text-brand-bright transition">
+                How to Install Guide
+              </h3>
+              <p class="text-neutral-300 text-sm mt-1">
+                Read the full written tutorial on Facebook for installing the MY2KJET roster, files, and APK on Android.
+              </p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-white mt-3">
+                Open Guide
+                <svg class="w-4 h-4 text-brand-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- YouTube Video Tutorial -->
+          <a href="https://youtu.be/o6p0aIAQpIU?si=9H9eC0TuHZ7usYhT" target="_blank" rel="noopener noreferrer"
+            class="angled-card p-6 flex items-start gap-5 group">
+            <div class="w-14 h-14 shrink-0 bg-white flex items-center justify-center text-brand-red">
+              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="text-[11px] font-extrabold uppercase tracking-widest text-brand-bright mb-1">YouTube Video</div>
+              <h3 class="font-display text-3xl font-bold uppercase text-white group-hover:text-brand-bright transition">
+                Video Tutorial
+              </h3>
+              <p class="text-neutral-300 text-sm mt-1">
+                Watch the step-by-step video walkthrough on YouTube so you can get MY2K ANIME running smoothly in minutes.
+              </p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-white mt-3">
+                Watch on YouTube
+                <svg class="w-4 h-4 text-brand-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE QUICK SEARCH & ID DATABASE -->
+    <section id="database" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="mb-6 border-l-4 border-brand-red pl-4">
+        <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-brand-bright">Instant Lookup &amp; One-Click Copy</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-white leading-none mt-1">
+          MY2K ANIME ID Database
+        </h2>
+        <p class="text-neutral-400 text-sm mt-1.5">
+          Search any team name, player name, jersey ID, logo ID, court floor/stadium, or Cyberface ID (CFID). Tap any ID badge to copy instantly.
+        </p>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="bg-brand-card border border-neutral-800 p-4 mb-6 space-y-4">
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <svg class="w-5 h-5 text-brand-bright" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+          </div>
+          <input id="search-input" type="text"
+            placeholder="Quick search: Shohoku, Sakuragi, 10012, uh551, Seirin, Kuroko, Rakuzan, Puzakals..."
+            class="w-full bg-brand-black border-2 border-neutral-700 focus:border-brand-bright focus:outline-none text-white placeholder-neutral-500 pl-12 pr-24 py-3.5 text-sm sm:text-base font-medium transition" />
+          <button id="clear-search" type="button" onclick="clearSearch()"
+            class="hidden absolute inset-y-0 right-0 px-4 text-xs font-extrabold uppercase tracking-wider text-neutral-400 hover:text-white">
+            Clear
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button type="button" data-tab="all" onclick="setTab('all')"
+              class="tab-btn px-4 py-2 text-xs font-extrabold uppercase tracking-wider border transition bg-brand-red border-brand-red text-white">
+              All
+            </button>
+            <button type="button" data-tab="teams" onclick="setTab('teams')"
+              class="tab-btn px-4 py-2 text-xs font-extrabold uppercase tracking-wider border transition bg-brand-black border-neutral-700 text-neutral-300 hover:border-brand-bright hover:text-white">
+              Team / Roster / Jersey IDs
+            </button>
+            <button type="button" data-tab="cfid" onclick="setTab('cfid')"
+              class="tab-btn px-4 py-2 text-xs font-extrabold uppercase tracking-wider border transition bg-brand-black border-neutral-700 text-neutral-300 hover:border-brand-bright hover:text-white">
+              Cyberface IDs
+            </button>
+          </div>
+
+          <div id="result-count" class="text-xs font-bold uppercase tracking-wider text-neutral-400">
+            Showing all records
+          </div>
+        </div>
+      </div>
+
+      <!-- TEAMS TABLE CONTAINER -->
+      <div id="teams-section" class="mb-10">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-3xl font-bold uppercase text-white tracking-wide flex items-center gap-2">
+            <span class="w-2.5 h-6 bg-brand-red inline-block"></span>
+            Team Roster, Logo, Jersey &amp; Court IDs
+          </h3>
+          <span id="teams-badge" class="text-xs font-mono bg-neutral-900 border border-neutral-700 px-2.5 py-1 text-neutral-300"></span>
+        </div>
+
+        <div class="overflow-x-auto border border-neutral-800 bg-brand-card">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-brand-black border-b-2 border-brand-red text-[11px] font-extrabold uppercase tracking-wider text-neutral-300">
+                <th class="py-3 px-3">Team ID</th>
+                <th class="py-3 px-3">Team Name</th>
+                <th class="py-3 px-3">Logo ID</th>
+                <th class="py-3 px-3">Home</th>
+                <th class="py-3 px-3">Away</th>
+                <th class="py-3 px-3">Alternate</th>
+                <th class="py-3 px-3">Floor</th>
+                <th class="py-3 px-3">Stadium</th>
+              </tr>
+            </thead>
+            <tbody id="teams-tbody" class="divide-y divide-neutral-800/80 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CYBERFACE TABLE CONTAINER -->
+      <div id="cfid-section">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-3xl font-bold uppercase text-white tracking-wide flex items-center gap-2">
+            <span class="w-2.5 h-6 bg-white inline-block"></span>
+            MY2KJET Cyberface IDs (CFID)
+          </h3>
+          <span id="cfid-badge" class="text-xs font-mono bg-neutral-900 border border-neutral-700 px-2.5 py-1 text-neutral-300"></span>
+        </div>
+
+        <div class="overflow-x-auto border border-neutral-800 bg-brand-card">
+          <table class="w-full text-left border-collapse min-w-[480px]">
+            <thead>
+              <tr class="bg-brand-black border-b-2 border-white text-[11px] font-extrabold uppercase tracking-wider text-neutral-300">
+                <th class="py-3 px-4">Player Name</th>
+                <th class="py-3 px-4">Team Name</th>
+                <th class="py-3 px-4">CFID (Click to Copy)</th>
+              </tr>
+            </thead>
+            <tbody id="cfid-tbody" class="divide-y divide-neutral-800/80 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-12 border border-dashed border-neutral-700 bg-brand-card mt-6">
+        <p class="font-display text-3xl uppercase text-white">No Matching IDs Found</p>
+        <p class="text-neutral-400 text-sm mt-1">Try searching another team name, player name, jersey code, or CFID.</p>
+      </div>
+    </section>
+
+    <!-- FOLLOW & SUPPORT SECTION -->
+    <section id="follow" class="border-t-2 border-brand-red bg-gradient-to-b from-brand-card to-brand-black py-14 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <span class="inline-block bg-brand-red text-white text-[11px] font-black uppercase tracking-[0.22em] px-3 py-1 mb-4">
+          Support the Creator
+        </span>
+        <h2 class="font-display text-5xl sm:text-6xl font-bold uppercase text-white leading-none">
+          Follow &amp; Subscribe to <span class="text-brand-bright">MY2KJET</span>
+        </h2>
+        <p class="text-neutral-300 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+          Stay updated with the latest NBA 2K20 Android anime rosters, new jersey packs, cyberface drops, and tutorials. Your support keeps future updates coming!
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+          <a href="https://youtube.com/@mytwokeyjet?si=0T3r3bRIqI-SELM1" target="_blank" rel="noopener noreferrer"
+            class="btn-red w-full sm:w-auto px-7 py-4 font-extrabold text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2.5">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
+            </svg>
+            Subscribe on YouTube — @mytwokeyjet
+          </a>
+
+          <a href="https://www.facebook.com/share/1DnZu1zSx9/" target="_blank" rel="noopener noreferrer"
+            class="bg-white hover:bg-neutral-200 text-brand-black w-full sm:w-auto px-7 py-4 font-extrabold text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2.5 transition">
+            <svg class="w-5 h-5 text-brand-red" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z" />
+            </svg>
+            Follow Facebook Page
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-black border-t border-neutral-800 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold uppercase tracking-wider text-neutral-400">
+      <div>© 2026 <span class="text-white">MY2KJET</span> | <span class="text-brand-bright">MY2K ANIME EDITION</span></div>
+      <div class="flex items-center gap-5">
+        <a href="https://youtube.com/@mytwokeyjet?si=0T3r3bRIqI-SELM1" target="_blank" rel="noopener noreferrer" class="hover:text-brand-bright transition">YouTube</a>
+        <a href="https://www.facebook.com/share/1DnZu1zSx9/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Facebook</a>
+        <a href="#top" class="hover:text-white transition">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Complete TEAM ROSTER / LOGO / JERSEY / COURT IDs dataset
+    // Format: [teamId, teamName, logoId, home, away, alternate, floor, stadium]
+    const TEAMS_DATA = [
+      ["000", "JOUSEI", "742", "uh607", "ua599", "r6h000", "f733", ""],
+      ["001", "MEIHOU", "1064", "uh591", "ua801", "r4a001", "f755", ""],
+      ["003", "SHOHOKU", "511", "uh551", "ua551", "r1a003", "f757", ""],
+      ["004", "FUKUDA", "751", "uh582", "ua582", "uax004", "f753", ""],
+      ["005", "SHOYO", "089", "uh570", "ua570", "ux005", "f752", ""],
+      ["006", "TAKEZATO", "098", "uh592", "ua592", "r2a006", "f753", ""],
+      ["008", "MIURADAI", "804", "uh593", "ua593", "r1h008", "f755", ""],
+      ["009", "YOSEN", "809", "uh593", "ua583", "r2h009", "f753", ""],
+      ["010", "KAIJO", "1060", "uh613", "ua613", "ux010", "f753", ""],
+      ["031", "SHINKYO", "753", "uh594", "ua594", "r3a031", "f755", ""],
+      ["012", "SEIHO", "502", "uh615", "ua615", "r2a012", "f755", ""],
+      ["013", "SHUTOKU", "612", "uh595", "ua595", "r3x013", "f753", ""],
+      ["014", "TAKEZONO", "077", "uh597", "ua597", "r2a014", "f755", ""],
+      ["015", "KAINAN", "093", "uh576", "ua576", "ux015", "f752", ""],
+      ["016", "RYOKUFU", "092", "uh598", "ua598", "ux016", "f752", ""],
+      ["017", "TOYOTAMA", "071", "uh578", "ua578", "r2a017", "f752", ""],
+      ["018", "SANNOH", "099", "uh577", "ua577", "r3a018", "f754", ""],
+      ["019", "TSUKUBU", "252", "uh601", "ua601", "ux019", "f752", ""],
+      ["020", "DAIE", "097", "uh581", "ua581", "r2x020", "f754", ""],
+      ["011", "KIRISAKI", "104", "uh602", "ua602", "r2h011", "f753", ""],
+      ["021", "RYONAN", "096", "uh569", "ua800", "r2a021", "f752", ""],
+      ["022", "AIWA", "743", "uh580", "ua580", "r1a022", "f754", ""],
+      ["023", "SEIRIN", "258", "uh609", "ua609", "r2h023", "f753", ""],
+      ["025", "RAKUZAN", "802", "uh610", "ua610", "ux025", "f753", ""],
+      ["025", "JOSEI", "610", "uh596", "ua596", "ux026", "f755", ""],
+      ["024", "TOU", "085", "uh584", "ua584", "ux024", "f753", ""],
+      ["027", "JABBERWOCK", "803", "uh579", "ua579", "r1a027", "", "s654"],
+      ["028", "PUZAKALS", "617", "uh614", "ua614", "ux028", "", "s653"],
+      ["029", "KUZURYU", "503", "uh612", "ua612", "r4x029", "f754", ""],
+      ["002", "TOMIGAOKA", "086", "uh611", "ua611", "r4x002", "f752", ""],
+      ["", "ALL STARS E", "007", "uh007", "ua007", "", "", ""],
+      ["", "ALL STARS W", "030", "uh030", "ua030", "", "", ""]
+    ];
+
+    // Complete CYBERFACE IDs dataset
+    // Format: [playerName, teamName, cfid]
+    const CFID_DATA = [
+      ["PG", "JOUSEI", "10182"],
+      ["SG", "JOUSEI", "10179"],
+      ["SF", "JOUSEI", "10180"],
+      ["JOUN MIKOSHIBA", "JOUSEI", "10178"],
+      ["C", "JOUSEI", "10181"],
+      ["PG", "MEIHOU", "10068"],
+      ["SG", "MEIHOU", "10072"],
+      ["SF", "MEIHOU", "10071"],
+      ["PF", "MEIHOU", "10070"],
+      ["HIROSHI MORISHIGE", "MEIHOU", "10069"],
+      ["RYOTA MIYAGI", "SHOHOKU", "14000"],
+      ["HISASHI MITSUI", "SHOHOKU", "10014"],
+      ["KAEDE RUKAWA", "SHOHOKU", "10015"],
+      ["HANAMICHI SAKURAGI", "SHOHOKU", "10012"],
+      ["TAKENORI AKAGI", "SHOHOKU", "10013"],
+      ["KIMINOBU KOGURE", "SHOHOKU", "10073"],
+      ["BENCH YASUDA", "SHOHOKU", "10074"],
+      ["BENCH SASAOKA", "SHOHOKU", "10218"],
+      ["BENCH TOKI", "SHOHOKU", "10220"],
+      ["BENCH LISHI", "SHOHOKU", "10219"],
+      ["BENCH KAKUTA", "SHOHOKU", "10216"],
+      ["BENCH SHIOZAKI", "SHOHOKU", "10217"],
+      ["PG", "FUKUDA ACADEMY", "10078"],
+      ["SG", "FUKUDA ACADEMY", "10076"],
+      ["SHOGO HAIZAKI", "FUKUDA ACADEMY", "10025"],
+      ["PF", "FUKUDA ACADEMY", "10079"],
+      ["C", "FUKUDA ACADEMY", "10077"],
+      ["KENJI FUJIMA", "SHOYO", "10040"],
+      ["KAZUSHI HASEGAWA", "SHOYO", "10044"],
+      ["MITSURU NAGANO", "SHOYO", "10081"],
+      ["SHOICHI TAKANO", "SHOYO", "10083"],
+      ["TORU HANAGATA", "SHOYO", "10080"],
+      ["TAKU ITO", "SHOYO", "10082"],
+      ["PG", "TAKEZATO", "10301"],
+      ["SG", "TAKEZATO", "10298"],
+      ["SF", "TAKEZATO", "10297"],
+      ["PF", "TAKEZATO", "10300"],
+      ["C", "TAKEZATO", "10299"],
+      ["ARAKI", "MIURADAI", "10199"],
+      ["TAKATSU", "MIURADAI", "10200"],
+      ["MURASAME", "MIURADAI", "10198"],
+      ["NAITO", "MIURADAI", "10202"],
+      ["KAWASAKI", "MIURADAI", "10201"],
+      ["MIYAMOTO", "MIURADAI", "10030"],
+      ["KENSUKE FUKUI", "YOSEN", "10084"],
+      ["TATSUYA HIMURO", "YOSEN", "10062"],
+      ["WEI LIU", "YOSEN", "10085"],
+      ["KENICI OKAMURA", "YOSEN", "10087"],
+      ["ATSUSHI MURASAKIBARA", "YOSEN", "10050"],
+      ["YUKIO KASAMATSU", "KAIJO", "10089"],
+      ["YOSHITAKA MORIYAMA", "KAIJO", "10090"],
+      ["RYOTA KISE", "KAIJO", "10091"],
+      ["MITSUHIRO HAYAKAWA", "KAIJO", "10093"],
+      ["KOJI KOBORI", "KAIJO", "10092"],
+      ["MICHI NAKAMURA", "KAIJO", "10096"],
+      ["PG", "SHINKYO", "10097"],
+      ["SG", "SHINKYO", "10099"],
+      ["SF", "SHINKYO", "10101"],
+      ["PF", "SHINKYO", "10100"],
+      ["MBAYE SIKI", "SHINKYO", "10098"],
+      ["KASUGA", "SEIHO", "10302"],
+      ["TSUGAWA", "SEIHO", "10303"],
+      ["SAKAMOTO", "SEIHO", "10304"],
+      ["OMURO", "SEIHO", "10305"],
+      ["IWAMURA", "SEIHO", "10306"],
+      ["KAZUNARI TAKAO", "SHUTOKU", "10058"],
+      ["SHINTARO MIDORIMA", "SHUTOKU", "10107"],
+      ["YUYA MIYAJI", "SHUTOKU", "10059"],
+      ["SHINSUKE KIMURA", "SHUTOKU", "10110"],
+      ["TAISUKE OTSUBO", "SHUTOKU", "10108"],
+      ["PG", "TAKEZONO", "10113"],
+      ["SG", "TAKEZONO", "10112"],
+      ["SF", "TAKEZONO", "10114"],
+      ["ODA", "TAKEZONO", "10116"],
+      ["C", "TAKEZONO", "10115"],
+      ["SHINICHI MAKI", "KAINAN", "10027"],
+      ["SOICHIRO JIN", "KAINAN", "10118"],
+      ["NOBUNAGA KIYOTA", "KAINAN", "10120"],
+      ["TADASHI MUTO", "KAINAN", "10119"],
+      ["KAZUMA TAKASAGO", "KAINAN", "10123"],
+      ["YOSHINORI MIYAMASU", "KAINAN", "10121"],
+      ["EBINA KAORU", "RYOKUFU", "10126"],
+      ["ICHIROU KATSUMI", "RYOKUFU", "10125"],
+      ["MICHAEL OKITA", "RYOKUFU", "10130"],
+      ["TOTSUKA TETSUYA", "RYOKUFU", "10129"],
+      ["NADAKA HIKARU", "RYOKUFU", "10124"],
+      ["KEIJI TSUMURI", "RYOKUFU", "10127"],
+      ["SEIJI TSUMURI", "RYOKUFU", "10296"],
+      ["DAIJIRO ITAKURA", "TOYOTAMA", "10133"],
+      ["KYOHE YAJIMA", "TOYOTAMA", "10134"],
+      ["TSUYOSHI MINAMI", "TOYOTAMA", "10131"],
+      ["MINORI KISHIMOTO", "TOYOTAMA", "10132"],
+      ["MITSUAKI IWATA", "TOYOTAMA", "10135"],
+      ["KAZUNARI FUKATSU", "SANNOH", "10227"],
+      ["MATSUMOTO FUKUGA", "SANNOH", "10139"],
+      ["EIJI SAWAKITA", "SANNOH", "10142"],
+      ["MASASHI KAWATA", "SANNOH", "10140"],
+      ["NASAHIRO NOBE", "SANNOH", "10138"],
+      ["ICHINO SATOSHI", "SANNOH", "10143"],
+      ["MIKIO KAWATA", "SANNOH", "10136"],
+      ["HIROU NATSUME", "TSUKUBU", "10144"],
+      ["TOMOKAZU GODAI", "TSUKUBU", "10146"],
+      ["KENTA MINE", "TSUKUBU", "10148"],
+      ["TAKI IZUMI", "TSUKUBU", "10147"],
+      ["KOICHIRO RANGO", "TSUKUBU", "10145"],
+      ["PG", "DAIEI", "10152"],
+      ["SG", "DAIEI", "10153"],
+      ["ATSUSHI TSUCHIYA", "DAIEI", "10057"],
+      ["PF", "DAIEI", "10150"],
+      ["C", "DAIEI", "10151"],
+      ["MAKOTO HANAMIYA", "KIRISAKI DAIICHI", "10060"],
+      ["HIROSHI YAMAZAKI", "KIRISAKI DAIICHI", "10157"],
+      ["KAZUYA HARA", "KIRISAKI DAIICHI", "10159"],
+      ["KENTARO SETO", "KIRISAKI DAIICHI", "10154"],
+      ["ITSUKI MATSUMOTO", "KIRISAKI DAIICHI", "10155"],
+      ["TOMOYUKI UEKUSA", "RYONAN", "10166"],
+      ["HIRO KOSHINO", "RYONAN", "10162"],
+      ["AKIRA SENDOH", "RYONAN", "10163"],
+      ["KICCHOU FUKUDA", "RYONAN", "10164"],
+      ["JUN OUZUMI", "RYONAN", "10160"],
+      ["RYO IKEGAMI", "RYONAN", "10161"],
+      ["HIKOICHI AIDA", "RYONAN", "10165"],
+      ["PG", "AIWA GAKUEN", "10170"],
+      ["DAI MOROBOSHI", "AIWA GAKUEN", "10055"],
+      ["SF", "AIWA GAKUEN", "10171"],
+      ["PF", "AIWA GAKUEN", "10168"],
+      ["C", "AIWA GAKUEN", "10169"],
+      ["SHUN IZUKI", "SEIRIN", "10173"],
+      ["JUNPEI HYUGA", "SEIRIN", "10172"],
+      ["TETSUYA KUROKO", "SEIRIN", "10176"],
+      ["TAIGA KAGAMI", "SEIRIN", "10175"],
+      ["TEPPEI KIYOSHI", "SEIRIN", "10061"],
+      ["BENCH MITOBE", "SEIRIN", "10211"],
+      ["BENCH KOGANEI", "SEIRIN", "10210"],
+      ["BENCH TSUCHIDA", "SEIRIN", "10212"],
+      ["BENCH FUKUDA", "SEIRIN", "10214"],
+      ["BENCH FURIHATA", "SEIRIN", "10177"],
+      ["BENCH KAWAHARA", "SEIRIN", "10215"],
+      ["SEIJURO AKASHI", "RAKUZAN", "10056"],
+      ["REO MIBUCHI", "RAKUZAN", "10064"],
+      ["KOTARO HAYAMA", "RAKUZAN", "10065"],
+      ["CHIHIRO MAYUZUMI", "RAKUZAN", "10063"],
+      ["EIKICHI NEBUYA", "RAKUZAN", "10066"],
+      ["SHOTA HIGUCHI", "RAKUZAN", "10241"],
+      ["PG", "JOSEI", "10222"],
+      ["SG", "JOSEI", "10223"],
+      ["SF", "JOSEI", "10224"],
+      ["PF", "JOSEI", "10225"],
+      ["DAIS NARUMI", "JOSEI", "10226"],
+      ["SOCHI IMAYOSHI", "TOU GAKUEN", "10183"],
+      ["RYO SAKURAI", "TOU GAKUEN", "10185"],
+      ["YOSHINORI SUSA", "TOU GAKUEN", "10209"],
+      ["DAIKI AOMINE", "TOU GAKUEN", "10187"],
+      ["KOSUKE WAKAMATSU", "TOU GAKUEN", "10184"],
+      ["NASH GOLD JR", "JABBERWOCK", "10064"],
+      ["IVAN NICK", "JABBERWOCK", "10189"],
+      ["ALLEN", "JABBERWOCK", "10190"],
+      ["ZACK", "JABBERWOCK", "10191"],
+      ["JASON SILVER", "JABBERWOCK", "10192"],
+      ["FERNANDO JUNIOR", "PUZAKALS", "10252"],
+      ["NORMAN NAZERANO", "PUZAKALS", "10255"],
+      ["BREN PARK", "PUZAKALS", "10248"],
+      ["KOBOY GUERRERO", "PUZAKALS", "10249"],
+      ["ABDUL SALIK", "PUZAKALS", "10250"],
+      ["IPE AGUILAR", "PUZAKALS", "10253"],
+      ["CHIKOY POH", "PUZAKALS", "10251"],
+      ["BENCH BAKEI", "PUZAKALS", "10254"],
+      ["CHIAKI HANAZONO", "KUZURYU", "10203"],
+      ["KURUMATANI SORA", "KUZURYU", "10208"],
+      ["KENJI NATSUME", "KUZURYU", "10205"],
+      ["IZUKU HANAZONO", "KUZURYU", "10206"],
+      ["SHOYO SHIGEYOSHI", "KUZURYU", "10204"],
+      ["PG", "JR HIGH TOMIGAOKA", "10194"],
+      ["SG", "JR HIGH TOMIGAOKA", "10195"],
+      ["SF", "JR HIGH TOMIGAOKA", "10196"],
+      ["MIZUSAWA", "JR HIGH TOMIGAOKA", "10193"],
+      ["C", "JR HIGH TOMIGAOKA", "10197"],
+      ["Z BENCH", "RANDOM", "10046"],
+      ["Z BENCH", "RANDOM", "10047"],
+      ["Z BENCH", "RANDOM", "10048"],
+      ["Z BENCH", "RANDOM", "10049"],
+      ["Z BENCH", "RANDOM", "10229"],
+      ["Z BENCH", "RANDOM", "10231"],
+      ["Z BENCH", "RANDOM", "10233"],
+      ["Z BENCH", "RANDOM", "10237"],
+      ["Z BENCH", "RANDOM", "10238"],
+      ["Z BENCH", "RANDOM", "10032"],
+      ["Z BENCH", "RANDOM", "10029"],
+      ["Z BENCH", "RANDOM", "10307"],
+      ["Z BENCH", "RANDOM", "10234"]
+    ];
+
+    let currentTab = 'all';
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-search');
+    const teamsTbody = document.getElementById('teams-tbody');
+    const cfidTbody = document.getElementById('cfid-tbody');
+    const teamsSection = document.getElementById('teams-section');
+    const cfidSection = document.getElementById('cfid-section');
+    const emptyState = document.getElementById('empty-state');
+    const resultCount = document.getElementById('result-count');
+    const teamsBadge = document.getElementById('teams-badge');
+    const cfidBadge = document.getElementById('cfid-badge');
+
+    // Update hero stats accurately
+    document.getElementById('stat-teams').textContent = TEAMS_DATA.length;
+    document.getElementById('stat-cfids').textContent = CFID_DATA.length;
+
+    // One-click copy helper using execCommand fallback for maximum compatibility
+    function copyValue(val) {
+      if (!val) return;
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = val;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Copied: ' + val);
+      } catch (e) {
+        showToast('Copy failed');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 1800);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function makeCopyChip(val) {
+      if (!val) return '<span class="text-neutral-600 font-mono text-xs">—</span>';
+      const safe = escapeHtml(val);
+      return `<button type="button" onclick="copyValue('${safe}')" class="copy-chip" title="Copy ${safe}">
+        <span>${safe}</span>
+        <svg class="w-3 h-3 text-brand-bright shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="1"></rect>
+          <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+        </svg>
+      </button>`;
+    }
+
+    function renderDatabase() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearBtn.classList.toggle('hidden', q.length === 0);
+
+      // Filter Teams
+      const filteredTeams = TEAMS_DATA.filter(row => {
+        if (!q) return true;
+        return row.some(cell => cell.toLowerCase().includes(q));
+      });
+
+      // Filter Cyberfaces
+      const filteredCFIDs = CFID_DATA.filter(row => {
+        if (!q) return true;
+        return row.some(cell => cell.toLowerCase().includes(q));
+      });
+
+      // Render Team rows
+      teamsTbody.innerHTML = filteredTeams.map(r => `
+        <tr class="hover:bg-neutral-900/90 transition">
+          <td class="py-2.5 px-3">${makeCopyChip(r[0])}</td>
+          <td class="py-2.5 px-3 font-extrabold text-white tracking-wide whitespace-nowrap">${escapeHtml(r[1])}</td>
+          <td class="py-2.5 px-3">${makeCopyChip(r[2])}</td>
+          <td class="py-2.5 px-3">${makeCopyChip(r[3])}</td>
+          <td class="py-2.5 px-3">${makeCopyChip(r[4])}</td>
+          <td class="py-2.5 px-3">${makeCopyChip(r[5])}</td>
+          <td class="py-2.5 px-3">${makeCopyChip(r[6])}</td>
+          <td class="py-2.5 px-3">${makeCopyChip(r[7])}</td>
+        </tr>
+      `).join('');
+
+      // Render CFID rows
+      cfidTbody.innerHTML = filteredCFIDs.map(r => `
+        <tr class="hover:bg-neutral-900/90 transition">
+          <td class="py-2.5 px-4 font-bold text-white whitespace-nowrap">${escapeHtml(r[0])}</td>
+          <td class="py-2.5 px-4 text-neutral-300 font-semibold whitespace-nowrap">${escapeHtml(r[1])}</td>
+          <td class="py-2.5 px-4">${makeCopyChip(r[2])}</td>
+        </tr>
+      `).join('');
+
+      teamsBadge.textContent = `${filteredTeams.length} rows`;
+      cfidBadge.textContent = `${filteredCFIDs.length} rows`;
+
+      const showTeams = (currentTab === 'all' || currentTab === 'teams') && filteredTeams.length > 0;
+      const showCFIDs = (currentTab === 'all' || currentTab === 'cfid') && filteredCFIDs.length > 0;
+
+      teamsSection.classList.toggle('hidden', !showTeams);
+      cfidSection.classList.toggle('hidden', !showCFIDs);
+      emptyState.classList.toggle('hidden', showTeams || showCFIDs);
+
+      if (currentTab === 'teams') {
+        resultCount.textContent = `${filteredTeams.length} team records`;
+      } else if (currentTab === 'cfid') {
+        resultCount.textContent = `${filteredCFIDs.length} cyberface records`;
+      } else {
+        resultCount.textContent = `${filteredTeams.length} teams • ${filteredCFIDs.length} cyberfaces`;
+      }
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tab;
+        btn.className = active
+          ? 'tab-btn px-4 py-2 text-xs font-extrabold uppercase tracking-wider border transition bg-brand-red border-brand-red text-white'
+          : 'tab-btn px-4 py-2 text-xs font-extrabold uppercase tracking-wider border transition bg-brand-black border-neutral-700 text-neutral-300 hover:border-brand-bright hover:text-white';
+      });
+      renderDatabase();
+    }
+
+    function clearSearch() {
+      searchInput.value = '';
+      searchInput.focus();
+      renderDatabase();
+    }
+
+    function focusGlobalSearch() {
+      document.getElementById('database').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => searchInput.focus(), 350);
+    }
+
+    searchInput.addEventListener('input', renderDatabase);
+
+    // Initial render
+    renderDatabase();
+  </script>
+</body>
+</html>
