@@ -615,9 +615,13 @@ successfully downloaded text file (SHA: f3dc90e076888c4974fb148bc3f6f073b0ca97c4
   <div id="music-player" class="fixed bottom-5 left-5 z-50 flex items-center gap-2">
     <iframe
       id="bg-music"
-      class="hidden"
-      src="https://www.youtube-nocookie.com/embed/V9U4Vfif3n4?autoplay=1&mute=1&loop=1&playlist=V9U4Vfif3n4&controls=0&playsinline=1"
+      src="https://www.youtube-nocookie.com/embed/V9U4Vfif3n4?enablejsapi=1&origin=https%3A%2F%2Fmy2kjet.github.io&loop=1&playlist=V9U4Vfif3n4&controls=0&playsinline=1"
       title="Background music"
+      width="200"
+      height="200"
+      style="position: absolute; left: -10000px;"
+      aria-hidden="true"
+      tabindex="-1"
       allow="autoplay"
     ></iframe>
     <button
@@ -640,9 +644,18 @@ successfully downloaded text file (SHA: f3dc90e076888c4974fb148bc3f6f073b0ca97c4
     const musicToggle = document.getElementById('music-toggle');
     const musicLabel = document.getElementById('music-label');
     let musicEnabled = false;
+    let musicFrameReady = false;
+
+    musicFrame.addEventListener('load', function () {
+      musicFrameReady = true;
+      if (musicEnabled) {
+        sendMusicCommand('unMute');
+        sendMusicCommand('playVideo');
+      }
+    });
 
     function sendMusicCommand(func) {
-      if (!musicFrame || !musicFrame.contentWindow) return;
+      if (!musicFrameReady || !musicFrame.contentWindow) return;
       musicFrame.contentWindow.postMessage(JSON.stringify({
         event: 'command',
         func,
