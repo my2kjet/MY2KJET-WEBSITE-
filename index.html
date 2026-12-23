@@ -131,6 +131,7 @@
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-bold uppercase tracking-wider">
         <a href="#downloads" class="text-neutral-200 hover:text-brand-bright transition">Downloads</a>
+        <a href="#jerseys" class="text-neutral-200 hover:text-brand-bright transition">Jerseys</a>
         <a href="#tutorials" class="text-neutral-200 hover:text-brand-bright transition">Tutorials</a>
         <a href="#database" onclick="setTab('teams')" class="text-neutral-200 hover:text-brand-bright transition">Roster IDs</a>
         <a href="#database" onclick="setTab('cfid')" class="text-neutral-200 hover:text-brand-bright transition">Cyberface IDs</a>
@@ -161,6 +162,7 @@
     <!-- Mobile Menu Drawer -->
     <div id="mobile-menu" class="hidden md:hidden bg-brand-black border-t border-neutral-800 px-4 py-3 space-y-2 text-sm font-bold uppercase tracking-wider">
       <a href="#downloads" class="block py-2 text-neutral-200 hover:text-brand-bright border-b border-neutral-900">Downloads</a>
+      <a href="#jerseys" class="block py-2 text-neutral-200 hover:text-brand-bright border-b border-neutral-900">Jerseys</a>
       <a href="#tutorials" class="block py-2 text-neutral-200 hover:text-brand-bright border-b border-neutral-900">Tutorials</a>
       <a href="#database" onclick="setTab('teams')" class="block py-2 text-neutral-200 hover:text-brand-bright border-b border-neutral-900">Roster / Jersey IDs</a>
       <a href="#database" onclick="setTab('cfid')" class="block py-2 text-neutral-200 hover:text-brand-bright border-b border-neutral-900">Cyberface IDs</a>
@@ -260,7 +262,7 @@
             </div>
 
             <!-- Card 2: Jerseys -->
-            <div class="angled-card p-3">
+            <a href="#jerseys" class="angled-card p-3 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-bright" aria-label="Choose a jersey to download">
               <svg viewBox="0 0 200 130" class="w-full h-auto block" role="img" aria-label="Custom Anime Jerseys">
                 <rect width="200" height="130" fill="#0F0F0F" />
                 <line x1="0" y1="126" x2="200" y2="126" stroke="#E10600" stroke-width="4" />
@@ -270,7 +272,7 @@
                 <text x="12" y="22" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="800" letter-spacing="1">JERSEYS</text>
                 <text x="12" y="118" fill="#A3A3A3" font-family="Inter, sans-serif" font-size="8" font-weight="700">UH / UA / ALT</text>
               </svg>
-            </div>
+            </a>
 
             <!-- Card 3: Courts & Cyberfaces -->
             <div class="angled-card p-3">
@@ -388,6 +390,40 @@
             Download UPDATEDv2.0.zip
           </a>
         </article>
+      </div>
+    </section>
+
+    <!-- JERSEY DOWNLOADS SECTION -->
+    <section id="jerseys" class="bg-brand-card/60 border-y border-neutral-800 py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 border-l-4 border-brand-red pl-4">
+          <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-brand-bright">Choose Your Kit</span>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide text-white leading-none mt-1">
+            Jersey Downloads
+          </h2>
+          <p class="text-neutral-400 text-sm mt-1.5">Choose a jersey type to open its MediaFire download folder.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <a href="https://www.mediafire.com/folder/awb7nyg7sg6pq/ALTERNATE" target="_blank" rel="noopener noreferrer"
+            class="angled-card p-5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-bright">
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-bright">01 / Alternate</span>
+            <span class="block font-display text-3xl font-bold uppercase text-white mt-2 group-hover:text-brand-bright transition">Alternate Jersey</span>
+            <span class="block text-neutral-400 text-sm mt-1">Open the alternate jersey folder ↗</span>
+          </a>
+          <a href="https://www.mediafire.com/folder/kg2t476j8qvjq/AWAY" target="_blank" rel="noopener noreferrer"
+            class="angled-card p-5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-bright">
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-bright">02 / Away</span>
+            <span class="block font-display text-3xl font-bold uppercase text-white mt-2 group-hover:text-brand-bright transition">Away Jersey</span>
+            <span class="block text-neutral-400 text-sm mt-1">Open the away jersey folder ↗</span>
+          </a>
+          <a href="https://www.mediafire.com/folder/9lf0de35zuxyj/HOME" target="_blank" rel="noopener noreferrer"
+            class="angled-card p-5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-bright">
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-bright">03 / Home</span>
+            <span class="block font-display text-3xl font-bold uppercase text-white mt-2 group-hover:text-brand-bright transition">Home Jersey</span>
+            <span class="block text-neutral-400 text-sm mt-1">Open the home jersey folder ↗</span>
+          </a>
+        </div>
       </div>
     </section>
 
